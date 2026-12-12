@@ -1,0 +1,64 @@
+{
+  "name": "ppuzzlee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.22.2 <25",
+    "npm": "12.2.2"
+  },
+  "packageManager": "npm@12.2.2",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.22.2 <25",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "12.2.2",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "prepare": "vp config --hooks --no-agent",
+    "start": "npm run start --workspace @ppuzzlee/mobile",
+    "android": "npm run android --workspace @ppuzzlee/mobile",
+    "ios": "npm run ios --workspace @ppuzzlee/mobile",
+    "web": "npm run web --workspace @ppuzzlee/mobile",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "lint": "vp lint --deny-warnings && vp run lint:boundaries",
+    "lint:boundaries": "depcruise apps/mobile packages/puzzle-engine",
+    "static-checks": "vp check --deny-warnings",
+    "typecheck": "vp run --filter @ppuzzlee/mobile --filter @ppuzzlee/puzzle-engine typecheck && vp run typecheck:tooling",
+    "typecheck:tooling": "tsc --noEmit",
+    "test": "vp run engine-tests && vp run @ppuzzlee/mobile#test",
+    "test:engine": "vp run engine-tests",
+    "test:mobile": "vp run @ppuzzlee/mobile#test",
+    "verify:expo": "vp run @ppuzzlee/mobile#verify:expo",
+    "build": "vp run @ppuzzlee/mobile#build",
+    "verify": "vp run --no-cache verify-project"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "dependency-cruiser": "18.9.1",
+    "typescript": "6.0.3",
+    "vite-plus": "1.10.0"
+  },
+  "overrides": {
+    "react-native-gesture-handler": "3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
+    "glob@<=14.0.5": "14.0.9",
+    "minimatch@>=7 <11.0.8": "11.0.12",
+    "babel-plugin-istanbul": {
+      "test-exclude@6": "7.0.2"
+    }
+  }
+}

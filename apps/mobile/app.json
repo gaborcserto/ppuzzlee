@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "ppuzzlee",
+    "slug": "ppuzzlee",
+    "version": "0.1.0",
+    "scheme": "ppuzzlee",
+    "ios": {
+      "bundleIdentifier": "com.ppuzzlee.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.ppuzzlee.app"
+    },
+    "web": {
+      "output": "static"
+    },
+    "plugins": ["expo-router"]
+  }
+}

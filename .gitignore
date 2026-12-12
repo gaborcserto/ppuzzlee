@@ -1,0 +1,61 @@
+# Dependencies, caches and generated output
+node_modules/
+.expo/
+dist/
+coverage/
+.vite-hooks/_/
+.vite/
+.cache/
+.parcel-cache/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Local notes, references and scratch work
+.notes/
+.references/
+.scratch/
+scratch/
+.tmp/
+tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+*~
+
+# Local editor and agent settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.claude/settings.local.json
+.claude/.local/
+.claude/worktrees/
+.agents/settings.local.json
+.agents/.local/
+.codex/config.local.toml
+.codex/auth.json
+.codex/sessions/
+.codex/.local/
+
+# Environment and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Expo-generated native projects
+/apps/mobile/android/
+/apps/mobile/ios/

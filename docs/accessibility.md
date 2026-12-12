@@ -1,0 +1,7 @@
+# Accessibility and performance
+
+Apply WCAG 2.2 AA principles where relevant. Use platform semantics, screen-reader focus order, descriptive names and actionable error feedback. Aim for 48 dp touch targets on Android and 44 pt on iOS. Preserve text scaling and visible focus, and verify contrast for text, controls and board states. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [React Native accessibility](https://reactnative.dev/docs/accessibility)
+
+Expose a semantic select, move and place path alongside drag and drop. Give rotation and reflection explicit controls. Use outlines, patterns, placement status and optional sound or haptics to convey state alongside color. Announce committed changes and invalid placements at useful moments. Honor reduced motion with short transitions or immediate updates. Test screen sizes, orientation changes, safe areas, enlarged text, keyboard input, VoiceOver and TalkBack.
+
+Keep high-frequency drag feedback local to rendering and submit a game-state update when the user commits a move. Profile representative large boards and solver workloads on lower-end devices. Limit per-frame allocations and avoid polling, continuous idle drawing or background generation without an active need. Measure frame pacing, responsiveness, startup and memory before adding native graphics dependencies. Component checks and bundle exports cover the shell today. Native device testing becomes essential with interactions.
