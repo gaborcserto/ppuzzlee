@@ -6,6 +6,17 @@ Use the Node version in `.nvmrc` and npm 12.2.2. Run `npm ci` at the repository 
 
 npm 12 can report a blocked `@parcel/watcher` install script. On Windows and CI's Linux runner the dependency tree supplies platform binaries. Review the dependency and platform if a machine needs to compile the watcher from source.
 
+The scoped `css-what` override addresses selector parser advisories in the `react-native-svg` dependency tree. It crosses the range declared by `css-select`; revisit it when an upstream compatible fix is available, and verify SVG CSS parsing if the app starts using that entry point.
+
+To exercise both GitHub Actions workflows locally, install [act](https://nektosact.com/) and start Docker, then run from the repository root:
+
+```sh
+act workflow_dispatch -W .github/workflows/ci.yml -P ubuntu-latest=node:24-bookworm --container-architecture linux/amd64
+act workflow_dispatch -W .github/workflows/dependency-audit.yml -P ubuntu-latest=node:24-bookworm --container-architecture linux/amd64
+```
+
+These commands use fresh job containers and run the pinned npm bootstrap, audit, cache action and remaining workflow steps. act copies the local checkout instead of reproducing GitHub's checkout and uses its own cache service; a hosted run is still needed to verify GitHub's runner and cache behavior.
+
 | Command                | Purpose                                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------- |
 | `npm run web`          | Start the browser shell                                                             |

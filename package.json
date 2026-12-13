@@ -59,6 +59,9 @@
     "minimatch@>=7 <11.0.8": "11.0.12",
     "babel-plugin-istanbul": {
       "test-exclude@6": "7.0.2"
+    },
+    "css-select": {
+      "css-what": "8.1.0"
     }
   }
 }
